@@ -40,7 +40,7 @@
           "arch": ["x64"]
         }
       ],
-      "icon": "assets/icon.ico"
+      "icon": "assets/icon.png"
     },
     "nsis": {
       "oneClick": false,
@@ -48,8 +48,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "NotiDonation",
-      "installerHeaderIcon": "assets/icon.ico"
+      "shortcutName": "NotiDonation"
     }
   }
 }
