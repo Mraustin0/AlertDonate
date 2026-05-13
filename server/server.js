@@ -7,7 +7,7 @@ const { getConfig } = require('../config/config')
 
 const app = express()
 const httpServer = http.createServer(app)
-const io = new Server(httpServer, { cors: { origin: '*' } })
+const io = new Server(httpServer, { cors: { origin: 'http://localhost' } })
 
 const overlayDir = path.join(__dirname, '..', 'renderer', 'overlay')
 const configDir = path.join(__dirname, '..', 'renderer', 'config')

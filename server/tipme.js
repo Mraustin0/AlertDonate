@@ -7,8 +7,14 @@ let _ipcReady = false
 function buildUrl(input) {
   if (!input) return null
   const t = input.trim()
-  if (t.startsWith('http')) return t
-  return `https://tipme.in.th/overlay/${t}`
+  try {
+    const u = new URL(t.startsWith('http') ? t : `https://tipme.in.th/overlay/${t}`)
+    if (u.protocol !== 'https:') return null
+    if (!u.hostname.endsWith('tipme.in.th')) return null
+    return u.toString()
+  } catch {
+    return null
+  }
 }
 
 function normalizeDonation(data) {

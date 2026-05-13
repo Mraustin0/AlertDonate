@@ -141,7 +141,14 @@ function openConfig() {
 ipcMain.handle('config:get', () => getConfig())
 
 ipcMain.handle('config:save', (_, updates) => {
-  const saved = saveConfig(updates)
+  const clean = {
+    tipmeToken: typeof updates.tipmeToken === 'string' ? updates.tipmeToken.slice(0, 500) : '',
+    volume: Math.min(1, Math.max(0, parseFloat(updates.volume) || 0.8)),
+    alertDuration: Math.min(60, Math.max(1, parseInt(updates.alertDuration) || 8)),
+    port: Math.min(65535, Math.max(1024, parseInt(updates.port) || 4753)),
+    setupDone: true
+  }
+  const saved = saveConfig(clean)
   reconnectTipMe(saved.tipmeToken)
   refreshTray()
   return { success: true }
