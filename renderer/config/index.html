@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>NotiDonation — ตั้งค่า</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #ffd700;
+      --gold2: #ffb800;
+      --gold-dim: rgba(255,215,0,0.15);
+      --gold-glow: rgba(255,215,0,0.4);
+      --bg: #080812;
+      --surface: #0e0e1c;
+      --surface2: #141428;
+      --surface3: #1a1a32;
+      --border: rgba(255,255,255,0.06);
+      --text: #f0f0ff;
+      --text-dim: rgba(255,255,255,0.5);
+      --text-muted: rgba(255,255,255,0.28);
+      --green: #22c55e;
+      --red: #ef4444;
+      --radius: 14px;
+    }
+
+    html { height: 100%; }
+
+    body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Sarabun', 'TH Sarabun New', 'Segoe UI', Tahoma, sans-serif;
+      font-size: 14px;
+      overflow-x: hidden;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.2); border-radius: 4px; }
+
+    /* ── Hero header ── */
+    .hero {
+      position: relative;
+      padding: 28px 28px 22px;
+      background: linear-gradient(135deg, #0e0e22 0%, #1a1040 50%, #0e1a2a 100%);
+      border-bottom: 1px solid var(--gold-dim);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(255,215,0,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; display: flex; align-items: center; gap: 16px; }
+    .hero-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: linear-gradient(135deg, #ffd700, #ffb800);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(255,215,0,0.35), 0 0 0 1px rgba(255,255,255,0.1);
+    }
+    .hero-text h1 {
+      font-size: 24px; font-weight: 800; letter-spacing: -0.3px;
+      background: linear-gradient(90deg, #ffd700, #ffe87a);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+    .hero-text .sub {
+      color: var(--text-dim); font-size: 12.5px; margin-top: 4px; font-weight: 400;
+    }
+    .hero-badge {
+      margin-left: auto;
+      background: rgba(255,215,0,0.08); border: 1px solid var(--gold-dim);
+      border-radius: 20px; padding: 4px 12px;
+      font-size: 11px; color: var(--gold); font-weight: 600; letter-spacing: 0.3px;
+    }
+
+    /* ── Status bar ── */
+    .status-bar {
+      margin: 20px 20px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex; align-items: center; gap: 12px;
+      transition: border-color 0.4s;
+    }
+    .status-bar.connected { border-color: rgba(34,197,94,0.3); }
+    .status-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; flex-shrink: 0;
+      background: rgba(239,68,68,0.1);
+      transition: background 0.4s;
+    }
+    .status-bar.connected .status-icon { background: rgba(34,197,94,0.1); }
+    .status-info { flex: 1; min-width: 0; }
+    .status-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .status-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .pulse {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex-shrink: 0;
+      transition: background 0.4s;
+    }
+    .pulse.on {
+      background: var(--green);
+      animation: pulse-anim 2s ease-in-out infinite;
+    }
+    @keyframes pulse-anim {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.5); }
+      50% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+    }
+
+    /* ── Content area ── */
+    .content { padding: 16px 20px 24px; }
+
+    /* ── Section card ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: rgba(255,215,0,0.12); }
+
+    .card-header {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+    }
+    .step-badge {
+      width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; color: #111;
+    }
+    .card-title { font-size: 13px; font-weight: 700; color: var(--gold); letter-spacing: 0.4px; text-transform: uppercase; }
+    .card-subtitle { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
+
+    /* ── Form elements ── */
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: block; font-size: 11.5px; font-weight: 600;
+      color: var(--text-dim); margin-bottom: 7px; letter-spacing: 0.2px;
+    }
+
+    input[type=text], input[type=number] {
+      width: 100%; background: var(--surface2);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px; padding: 11px 14px;
+      color: var(--text); font-size: 13.5px; outline: none;
+      font-family: inherit; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus {
+      border-color: rgba(255,215,0,0.45);
+      box-shadow: 0 0 0 3px rgba(255,215,0,0.08);
+    }
+    input::placeholder { color: rgba(255,255,255,0.15); }
+    input[readonly] { color: var(--text-dim); cursor: default; }
+
+    .input-row { display: flex; gap: 8px; align-items: stretch; }
+    .input-row input { flex: 1; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .hint {
+      font-size: 11px; color: var(--text-muted); margin-top: 7px; line-height: 1.6;
+    }
+    .hint b { color: rgba(255,215,0,0.6); font-weight: 600; }
+
+    /* ── Buttons ── */
+    button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 16px; border: none; border-radius: 10px;
+      font-size: 13px; font-weight: 600; font-family: inherit;
+      cursor: pointer; transition: all 0.15s; white-space: nowrap;
+    }
+    button:active { transform: scale(0.97); }
+
+    .btn-icon {
+      background: var(--surface3); border: 1px solid var(--border); color: var(--text-dim);
+    }
+    .btn-icon:hover { border-color: var(--gold-dim); color: var(--gold); background: rgba(255,215,0,0.05); }
+
+    .btn-outline {
+      background: transparent; border: 1px solid rgba(255,215,0,0.25); color: var(--gold);
+    }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(255,215,0,0.06); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #ffd700, #ffb800);
+      color: #111; font-weight: 700;
+      box-shadow: 0 4px 16px rgba(255,183,0,0.3);
+    }
+    .btn-gold:hover { background: linear-gradient(135deg, #ffe84d, #ffd700); box-shadow: 0 6px 20px rgba(255,183,0,0.4); transform: translateY(-1px); }
+
+    /* ── OBS steps list ── */
+    .obs-steps { list-style: none; padding: 0; margin-top: 14px; }
+    .obs-steps li {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 7px 0; border-bottom: 1px solid var(--border);
+      font-size: 12px; color: var(--text-dim); line-height: 1.5;
+    }
+    .obs-steps li:last-child { border-bottom: none; }
+    .obs-steps li::before {
+      content: attr(data-n);
+      display: flex; align-items: center; justify-content: center;
+      min-width: 18px; height: 18px; border-radius: 5px;
+      background: var(--gold-dim); color: var(--gold);
+      font-size: 10px; font-weight: 700; margin-top: 1px; flex-shrink: 0;
+    }
+    .obs-steps b { color: var(--text); font-weight: 600; }
+
+    /* ── Actions ── */
+    .actions {
+      display: flex; gap: 10px; padding: 4px 20px 0;
+    }
+    .actions button { flex: 1; padding: 14px; font-size: 14px; font-weight: 700; border-radius: 12px; }
+
+    /* ── Distribution section ── */
+    .dist-card {
+      margin: 12px 20px;
+      background: linear-gradient(135deg, rgba(255,215,0,0.04) 0%, rgba(255,150,0,0.04) 100%);
+      border: 1px solid rgba(255,215,0,0.15);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .dist-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .dist-header .icon { font-size: 20px; }
+    .dist-header h3 { font-size: 13px; font-weight: 700; color: var(--gold); }
+    .dist-steps { display: flex; flex-direction: column; gap: 8px; }
+    .dist-step {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: rgba(0,0,0,0.2); border-radius: 10px; padding: 12px 14px;
+    }
+    .dist-step-n {
+      width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+      background: var(--gold-dim); color: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; margin-top: 1px;
+    }
+    .dist-step-text { font-size: 12px; color: var(--text-dim); line-height: 1.65; }
+    .dist-step-text b { color: var(--text); font-weight: 600; }
+    .dist-step-text code {
+      background: rgba(255,215,0,0.1); border-radius: 4px;
+      padding: 1px 6px; font-family: 'Consolas', monospace;
+      font-size: 11.5px; color: var(--gold);
+    }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center; padding: 14px 20px 20px;
+      color: var(--text-muted); font-size: 11px;
+    }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed; bottom: 20px; left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--surface2); border: 1px solid rgba(255,215,0,0.4);
+      border-radius: 12px; padding: 12px 20px;
+      font-size: 13px; color: var(--gold); font-weight: 500;
+      opacity: 0; transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+      pointer-events: none; z-index: 999; white-space: nowrap;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,215,0,0.1);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ── Divider ── */
+    .divider { height: 1px; background: var(--border); margin: 4px 20px; }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Header -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-icon">💰</div>
+      <div class="hero-text">
+        <h1>NotiDonation</h1>
+        <div class="sub">ระบบแจ้งเตือนการบริจาค TipMe แบบ Custom สำหรับ Streamer ไทย</div>
+      </div>
+      <div class="hero-badge">v1.0</div>
+    </div>
+  </div>
+
+  <!-- Status -->
+  <div class="status-bar" id="statusBar">
+    <div class="status-icon" id="statusIcon">🔴</div>
+    <div class="status-info">
+      <div class="status-title" id="statusTitle">ยังไม่ได้เชื่อมต่อ</div>
+      <div class="status-desc" id="statusDesc">กรุณาใส่ TipMe URL ในขั้นตอนที่ 1</div>
+    </div>
+    <div class="pulse" id="pulse"></div>
+  </div>
+
+  <div class="content">
+
+    <!-- STEP 1: TipMe -->
+    <div class="card">
+      <div class="card-header">
+        <div class="step-badge">1</div>
+        <div>
+          <div class="card-title">เชื่อมต่อ TipMe</div>
+          <div class="card-subtitle">วาง URL Overlay จาก tipme.in.th ของคุณ</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>TipMe Overlay URL</label>
+        <input type="text" id="tipmeToken"
+          placeholder="https://tipme.in.th/@overlay/v2?token=..." />
+        <div class="hint">เข้า tipme.in.th → ตั้งค่า → Overlay → คัดลอก URL ทั้งหมดมาวาง</div>
+      </div>
+    </div>
+
+    <!-- STEP 2: OBS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="step-badge">2</div>
+        <div>
+          <div class="card-title">เพิ่มใน OBS</div>
+          <div class="card-subtitle">คัดลอก URL แล้วเพิ่มเป็น Browser Source</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Overlay URL สำหรับ OBS</label>
+        <div class="input-row">
+          <input type="text" id="overlayUrl" readonly />
+          <button class="btn-icon" onclick="copyUrl()">📋 คัดลอก</button>
+        </div>
+      </div>
+      <ul class="obs-steps">
+        <li data-n="1">OBS → <b>Sources</b> → กด <b>+</b> → เลือก <b>Browser</b></li>
+        <li data-n="2">วาง URL ด้านบน → กำหนด Width: <b>1920</b>, Height: <b>1080</b></li>
+        <li data-n="3">ติ๊ก <b>Shutdown source when not visible</b> → กด OK</li>
+      </ul>
+    </div>
+
+    <!-- STEP 3: Settings -->
+    <div class="card">
+      <div class="card-header">
+        <div class="step-badge">3</div>
+        <div>
+          <div class="card-title">ตั้งค่าทั่วไป</div>
+          <div class="card-subtitle">ปรับเสียง ระยะเวลา และ Port</div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>🔊 ระดับเสียง (%)</label>
+          <input type="number" id="volume" min="0" max="100" value="80" />
+        </div>
+        <div class="field">
+          <label>⏱ แสดงนาน (วินาที)</label>
+          <input type="number" id="alertDuration" min="3" max="30" value="8" />
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label>🔌 Port (ค่าเริ่มต้น 4753)</label>
+        <input type="number" id="port" value="4753" min="1024" max="65535" />
+        <div class="hint">เปลี่ยนเมื่อ port ถูกใช้งานอยู่ — <b>รีสตาร์ทโปรแกรม</b>หลังเปลี่ยน</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Action buttons -->
+  <div class="actions">
+    <button class="btn-outline" onclick="testAlert()">ทดสอบ Alert</button>
+    <button class="btn-gold" onclick="saveConfig()">บันทึกการตั้งค่า</button>
+  </div>
+
+  <div class="divider" style="margin-top:16px"></div>
+
+  <!-- Distribution guide -->
+  
+
+  <div class="footer">NotiDonation v1.0</div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    async function init() {
+      try {
+        if (!window.noti) {
+          document.body.innerHTML = '<div style="padding:32px;color:#ef4444;font-size:14px">ERROR: preload bridge not available</div>'
+          return
+        }
+        const [cfg, port] = await Promise.all([window.noti.getConfig(), window.noti.getPort()])
+        document.getElementById('tipmeToken').value = cfg.tipmeToken || ''
+        document.getElementById('overlayUrl').value = 'http://localhost:' + port + '/overlay'
+        document.getElementById('volume').value = Math.round((cfg.volume ?? 0.8) * 100)
+        document.getElementById('alertDuration').value = cfg.alertDuration ?? 8
+        document.getElementById('port').value = port
+        setStatus(!!cfg.tipmeToken)
+      } catch (e) {
+        console.error(e)
+      }
+    }
+
+    function setStatus(connected) {
+      const bar = document.getElementById('statusBar')
+      const icon = document.getElementById('statusIcon')
+      const title = document.getElementById('statusTitle')
+      const desc = document.getElementById('statusDesc')
+      const pulse = document.getElementById('pulse')
+
+      if (connected) {
+        bar.classList.add('connected')
+        icon.textContent = '🟢'
+        title.textContent = 'เชื่อมต่อ TipMe แล้ว'
+        desc.textContent = 'พร้อมรับการบริจาค — เพิ่ม Overlay URL ใน OBS'
+        pulse.classList.add('on')
+      } else {
+        bar.classList.remove('connected')
+        icon.textContent = '🔴'
+        title.textContent = 'ยังไม่ได้เชื่อมต่อ'
+        desc.textContent = 'กรุณาใส่ TipMe URL ในขั้นตอนที่ 1'
+        pulse.classList.remove('on')
+      }
+    }
+
+    async function saveConfig() {
+      const token = document.getElementById('tipmeToken').value.trim()
+      await window.noti.saveConfig({
+        tipmeToken: token,
+        volume: parseInt(document.getElementById('volume').value) / 100,
+        alertDuration: parseInt(document.getElementById('alertDuration').value),
+        port: parseInt(document.getElementById('port').value),
+        setupDone: true
+      })
+      setStatus(!!token)
+      toast('✅ บันทึกเรียบร้อยแล้ว!')
+    }
+
+    async function testAlert() {
+      await window.noti.testAlert()
+      toast('🎯 ส่ง Test Alert แล้ว — เช็คใน OBS!')
+    }
+
+    async function copyUrl() {
+      const u = document.getElementById('overlayUrl').value
+      await navigator.clipboard.writeText(u)
+      toast('📋 คัดลอก URL แล้ว!')
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast')
+      el.textContent = msg
+      el.classList.add('show')
+      clearTimeout(el._t)
+      el._t = setTimeout(() => el.classList.remove('show'), 2800)
+    }
+
+    init()
+  </script>
+</body>
+</html>
